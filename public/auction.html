@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Hall - Legend Card Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login-styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/" >Home</a></li>
+                <li><a href="/market.html" >Card Market</a></li>
+                <li><a href="/auction.html" class="active">Auction Hall</a></li>
+                <li><a href="/profile.html" >Profile</a></li>
+                <li class="auth-buttons">
+                    <button id="login-btn" type="button">Login</button>
+                    <button id="logout-btn" type="button" hidden>Logout</button>
+                    <span id="user-display" hidden></span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="auction-header">
+            <h1 class="page-title">Ongoing Auctions</h1>
+            <p class="status-note">Bids are checked by the server. Minimum raise: <span id="min-inc">$1.00</span>.</p>
+        </section>
+        <p id="auction-status" class="status-note" role="status"></p>
+        <section class="auction-listings" id="auction-listings"></section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Legend Card Hub. BTIS2073 Information Security and Assurance project.</p>
+    </footer>
+    <script src="/js/common.js"></script>
+    <script src="/js/auction.js"></script>
+</body>
+</html>

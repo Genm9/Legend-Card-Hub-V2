@@ -1,0 +1,58 @@
+/* Additions for the secure version (CSP forbids inline styles, so everything lives here) */
+[hidden] { display: none !important; }
+.banner img { max-width: 100%; }
+nav ul li a.active { background-color: rgba(255,255,255,0.15); }
+.auth-buttons button { cursor: pointer; }
+#user-display { color: #fff; margin-left: 8px; }
+.page-title { text-align: center; margin: 1rem 0; }
+.empty-note { text-align: center; color: #666; padding: 2rem; }
+.status-note { text-align: center; color: #555; }
+.card-item .btn-secondary, .auction-item .btn-secondary { background-color: #888; }
+.card-item button:disabled { background-color: #aaa; cursor: not-allowed; }
+.seller-line { color: #777 !important; font-weight: normal !important; font-size: 0.85em !important; }
+.bid-hint { font-size: 0.85em; color: #777; padding-top: 0 !important; }
+.winning { color: #2e7d32; font-weight: bold; }
+.losing { color: #c62828; font-weight: bold; }
+
+/* toast */
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #2c3e50; color: #fff;
+  padding: 12px 22px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 10000; max-width: 90vw; }
+#toast.error { background: #b71c1c; }
+#toast.ok { background: #2e7d32; }
+
+/* auth modal extras */
+.pw-hint { font-size: 0.8em; color: #777; margin: -4px 0 8px; }
+.error-message { display: none; }
+
+/* home */
+.security-list { max-width: 800px; margin: 2rem auto; background: #fff; padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.security-list ul { padding-left: 1.2rem; }
+.security-list li { margin-bottom: 6px; }
+
+/* profile */
+.panel { max-width: 900px; margin: 1rem auto; background: #fff; padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1rem 0; }
+.tab { padding: 8px 18px; border: 1px solid #ccc; background: #fff; border-radius: 20px; cursor: pointer; }
+.tab.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
+.form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.form-row label { font-weight: bold; font-size: 0.9em; }
+.form-row input, .form-row textarea, .form-row select { padding: 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; width: 100%; }
+.btn { display: inline-block; padding: 9px 18px; background: #4CAF50; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; }
+.btn:hover { background: #45a049; }
+.btn.danger { background: #c62828; }
+.btn.danger:hover { background: #b71c1c; }
+.data-table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+table.data th, table.data td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; word-break: break-word; }
+table.data th { background: #f2f4f6; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #e3f2fd; color: #0d47a1; font-size: 0.8em; }
+.badge.admin { background: #fff3e0; color: #e65100; }
+.inline-error { color: #c62828; margin-bottom: 8px; }
+
+/* checkout */
+.checkout-row { display: flex; gap: 10px; }
+.checkout-row .form-group { flex: 1; }
+.checkout-item { text-align: center; font-weight: bold; margin-bottom: 10px; }
+.checkout-save { display: block; font-size: 0.85em; color: #555; margin: 6px 0 12px; }
+.btn-link { display: block; margin: 10px auto 0; background: none; border: none; color: #555; cursor: pointer; text-decoration: underline; }
+.login-modal .inline-error { text-align: center; }

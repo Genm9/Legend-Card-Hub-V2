@@ -1,0 +1,355 @@
+/**
+ * Modernized Login Styles for Legend Card Hub
+ * 
+ * Features:
+ * - Glassmorphism UI
+ * - Refined color palette (Legendary Theme)
+ * - Modern typography
+ * - Smooth interactive states
+ */
+
+:root {
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary-color: #ec4899;
+    --accent-color: #06b6d4;
+    --bg-dark: #0f172a;
+    --bg-light: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --error-red: #ef4444;
+    --success-green: #22c55e;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+/* Import Inter font for a more modern look */
+
+/* Reset/Base for Modal */
+.login-modal-container * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Login Modal Container */
+.login-modal-container {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+/* Login Modal */
+.login-modal {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--glass-border);
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    position: relative;
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Close Button */
+.login-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 20px;
+    color: var(--text-muted);
+    cursor: pointer;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-close-btn:hover {
+    background: white;
+    color: var(--text-main);
+    transform: rotate(90deg);
+}
+
+/* Form Container */
+#login-form-container,
+#signup-form-container {
+    padding: 48px 40px;
+}
+
+/* Pokemon Header */
+.pokemon-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.pokemon-logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.025em;
+}
+
+/* Toggle Container */
+.toggle-container {
+    display: flex;
+    background: rgba(15, 23, 42, 0.05);
+    border-radius: 16px;
+    padding: 4px;
+    margin: 0 40px 32px;
+    position: relative;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    border-radius: 12px;
+    z-index: 2;
+}
+
+.toggle-btn.active {
+    color: var(--text-main);
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.toggle-slider.signup {
+    transform: translateX(100%);
+}
+
+/* Form Title */
+.form-title {
+    text-align: center;
+    margin-bottom: 32px;
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Form Input */
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Password Container */
+.password-container {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text-muted);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--text-main);
+    background: rgba(15, 23, 42, 0.05);
+}
+
+/* Error Messages */
+.error-message {
+    color: var(--error-red);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 12px;
+    display: none;
+    text-align: left;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Forgot Password */
+.forgot-password {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.forgot-password a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.forgot-password a:hover {
+    color: var(--primary-color);
+}
+
+/* Navigation Auth Buttons */
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#login-btn,
+#logout-btn {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+#login-btn {
+    background: #6366f1;
+    color: white;
+}
+
+#login-btn:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+#logout-btn {
+    background: #ec4899;
+    color: var(--text-main);
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+#logout-btn:hover {
+    background: #e71a7f;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.2);
+}
+
+#user-display {
+    font-size: 14px;
+    font-weight: 600;
+    color: yellow;
+    padding-right: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-modal {
+        max-width: 92%;
+        margin: 0 16px;
+    }
+    
+    .toggle-container {
+        margin: 0 24px 24px;
+    }
+    
+    #login-form-container,
+    #signup-form-container {
+        padding: 40px 24px;
+    }
+}

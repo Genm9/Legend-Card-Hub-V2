@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Legend Card Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login-styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/market.html" >Card Market</a></li>
+                <li><a href="/auction.html" >Auction Hall</a></li>
+                <li><a href="/profile.html" >Profile</a></li>
+                <li class="auth-buttons">
+                    <button id="login-btn" type="button">Login</button>
+                    <button id="logout-btn" type="button" hidden>Logout</button>
+                    <span id="user-display" hidden></span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="banner">
+            <h1>We unearth not just cards, but forgotten legends.</h1>
+            <img src="/img/banner.jpg" alt="Banner image of trading cards">
+        </section>
+        <section class="core-features">
+            <div class="feature-item">
+                <img src="/img/market.png" alt="Card market icon">
+                <a href="/market.html"><h2>Trading Platform</h2></a>
+                <p>Buy and sell your favourite cards securely.</p>
+            </div>
+            <div class="feature-item">
+                <img src="/img/auction.png" alt="Auction icon">
+                <a href="/auction.html"><h2>Auction Hall</h2></a>
+                <p>Bid on rare and valuable cards.</p>
+            </div>
+        </section>
+        <section class="security-list">
+            <h2>How we protect you</h2>
+            <ul>
+                <li>Passwords are hashed with scrypt and a unique salt &ndash; we never store them in plain text.</li>
+                <li>Sessions use HttpOnly, SameSite cookies with idle and absolute time-outs.</li>
+                <li>Every bid and purchase is validated on the server, not in your browser.</li>
+                <li>Card numbers and CVV are checked on the server but never stored &ndash; only the brand and last 4 digits are kept.</li>
+                <li>Repeated failed logins trigger a temporary lock-out.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Legend Card Hub. BTIS2073 Information Security and Assurance project.</p>
+    </footer>
+    <script src="/js/common.js"></script>
+</body>
+</html>

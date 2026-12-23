@@ -1,0 +1,45 @@
+
+> legend-card-hub-secure@2.0.0 test
+> node --test --test-reporter=spec tests/security.test.js
+
+(node:610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01 passwords are stored as salted scrypt hashes, never plain text (367.746104ms)
+✔ T02 weak / common / short passwords are rejected at registration (27.567654ms)
+✔ T03 registration input validation (bad usernames, emails, types) (115.58798ms)
+✔ T04 SQL injection in login does not bypass authentication (404.716128ms)
+✔ T05 SQL injection in market search is neutralised (parameterised queries) (15.970582ms)
+✔ T06 stored XSS payloads are kept as inert text; CSP blocks inline script (84.658213ms)
+✔ T07 front-end code has no dangerous sinks and no browser storage of secrets (3.170806ms)
+✔ T08 brute force: account locks after 5 failures, uniformly for real and fake users (1118.079217ms)
+✔ T09 endpoints require authentication (16.891778ms)
+✔ T10 CSRF: missing/wrong token, foreign Origin and non-JSON bodies are refused (100.157768ms)
+✔ T11 IDOR: users cannot remove other users' listings; admins can (257.12594ms)
+✔ T12 RBAC: normal users cannot reach admin endpoints (164.786719ms)
+✔ T13 market logic: no self-purchase, no double purchase, listing limits (265.734017ms)
+✔ T14 auction logic is enforced on the server (212.794829ms)
+✔ T15 sessions: HttpOnly+SameSite cookie, rotation on login, invalidated on logout (250.65197ms)
+✔ T16 sessions expire after inactivity and at the absolute limit (175.063181ms)
+✔ T17 changing the password needs the old one and logs out other devices (639.142129ms)
+✔ T18 security headers are present and server fingerprint is hidden (6.172441ms)
+✔ T19 errors do not leak internals; oversized / malformed bodies are rejected (9.593639ms)
+✔ T20 static server does not expose source, config or the database (11.99822ms)
+✔ T21 no sensitive data in API responses; deleted/hidden accounts cannot log in (90.676152ms)
+✔ T22 audit log records security events and strips log-forging characters (318.360622ms)
+✔ T23 rate limiting throttles repeated auth requests (separate instance, limit=5) (505.065596ms)
+✔ T24 per-user bid rate limit slows bid flooding (separate instance, default limit 10/min) (189.485894ms)
+✔ T25 card validation: bad number (Luhn), expired, wrong CVV, bad name are refused and nothing is reserved (133.72893ms)
+✔ T26 declined card: HTTP 402, item released for others, decline recorded with last4 only (252.376815ms)
+✔ T27 successful payment creates order + payment; PAN and CVV are stored NOWHERE (db, audit, responses) (256.996981ms)
+✔ T28 saved cards: token only, reuse needs CVV, other users cannot use or delete them (IDOR) (278.501283ms)
+✔ T29 payment CSRF + double-pay: two simultaneous payments for one card charge only once (177.020017ms)
+✔ T30 card-testing defence: payment attempts are rate-limited per user (separate instance, limit 3) (176.622989ms)
+✔ T31 amounts come from the server, never from the client (163.825115ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6932.856116

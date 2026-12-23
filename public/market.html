@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Market - Legend Card Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login-styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/" >Home</a></li>
+                <li><a href="/market.html" class="active">Card Market</a></li>
+                <li><a href="/auction.html" >Auction Hall</a></li>
+                <li><a href="/profile.html" >Profile</a></li>
+                <li class="auth-buttons">
+                    <button id="login-btn" type="button">Login</button>
+                    <button id="logout-btn" type="button" hidden>Logout</button>
+                    <span id="user-display" hidden></span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="market-header">
+            <h1>Card Market</h1>
+            <div class="search-filter">
+                <input type="search" id="search" placeholder="Search for cards..." maxlength="50" aria-label="Search cards">
+                <select id="filter" aria-label="Category">
+                    <option value="all">All Categories</option>
+                    <option value="rare">Rare Cards ($100+)</option>
+                    <option value="first-edition">First Edition</option>
+                </select>
+            </div>
+        </section>
+        <p id="market-status" class="status-note" role="status"></p>
+        <section class="card-listings" id="card-listings"></section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Legend Card Hub. BTIS2073 Information Security and Assurance project.</p>
+    </footer>
+    <script src="/js/common.js"></script>
+    <script src="/js/checkout.js"></script>
+    <script src="/js/market.js"></script>
+</body>
+</html>

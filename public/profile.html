@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Legend Card Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/login-styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-requires-auth="1">
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/" >Home</a></li>
+                <li><a href="/market.html" >Card Market</a></li>
+                <li><a href="/auction.html" >Auction Hall</a></li>
+                <li><a href="/profile.html" class="active">Profile</a></li>
+                <li class="auth-buttons">
+                    <button id="login-btn" type="button">Login</button>
+                    <button id="logout-btn" type="button" hidden>Logout</button>
+                    <span id="user-display" hidden></span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1 class="page-title">Profile</h1>
+        <div id="need-login" class="panel" hidden>
+            <p>Please log in to view your profile.</p>
+            <button type="button" class="btn" id="need-login-btn">Login / Sign Up</button>
+        </div>
+        <div id="profile-area" hidden>
+            <div class="tabs" id="tabs" role="tablist">
+                <button type="button" class="tab active" data-tab="overview">Overview</button>
+                <button type="button" class="tab" data-tab="listings">My Listings</button>
+                <button type="button" class="tab" data-tab="bids">My Bids</button>
+                <button type="button" class="tab" data-tab="payments">Payments</button>
+                <button type="button" class="tab" data-tab="security">Security</button>
+                <button type="button" class="tab" data-tab="admin" id="admin-tab" hidden>Admin</button>
+            </div>
+
+            <section class="panel" id="tab-overview"></section>
+
+            <section class="panel" id="tab-listings" hidden>
+                <h2>My Listings</h2>
+                <div class="data-table-wrap"><table class="data" id="listings-table"></table></div>
+                <h3>Add a new listing</h3>
+                <div id="listing-error" class="inline-error" role="alert"></div>
+                <form id="listing-form">
+                    <div class="form-row"><label for="l-name">Card name</label><input id="l-name" maxlength="80" required></div>
+                    <div class="form-row"><label for="l-desc">Description</label><textarea id="l-desc" maxlength="500" rows="3"></textarea></div>
+                    <div class="form-row"><label for="l-price">Price (USD)</label><input id="l-price" inputmode="decimal" placeholder="e.g. 25.00" required></div>
+                    <button class="btn" type="submit">Create listing</button>
+                </form>
+            </section>
+
+            <section class="panel" id="tab-bids" hidden>
+                <h2>My Bids</h2>
+                <div class="data-table-wrap"><table class="data" id="bids-table"></table></div>
+            </section>
+
+            <section class="panel" id="tab-payments" hidden>
+                <h2>Saved cards</h2>
+                <p class="pw-hint">Only the brand, last 4 digits and expiry are stored. The full number and CVV never touch our database.</p>
+                <div class="data-table-wrap"><table class="data" id="methods-table"></table></div>
+                <h2>Payment history</h2>
+                <div class="data-table-wrap"><table class="data" id="payments-table"></table></div>
+            </section>
+
+            <section class="panel" id="tab-security" hidden>
+                <h2>Change password</h2>
+                <div id="pw-error" class="inline-error" role="alert"></div>
+                <form id="pw-form">
+                    <div class="form-row"><label for="pw-current">Current password</label><input type="password" id="pw-current" autocomplete="current-password" maxlength="128" required></div>
+                    <div class="form-row"><label for="pw-new">New password</label><input type="password" id="pw-new" autocomplete="new-password" maxlength="128" required></div>
+                    <p class="pw-hint">At least 10 characters, with 3 of: lowercase, uppercase, digits, symbols. Changing it logs you out on all other devices.</p>
+                    <button class="btn" type="submit">Update password</button>
+                </form>
+            </section>
+
+            <section class="panel" id="tab-admin" hidden>
+                <h2>Create auction</h2>
+                <div id="admin-error" class="inline-error" role="alert"></div>
+                <form id="auction-form">
+                    <div class="form-row"><label for="a-name">Card name</label><input id="a-name" maxlength="80" required></div>
+                    <div class="form-row"><label for="a-desc">Description</label><input id="a-desc" maxlength="500"></div>
+                    <div class="form-row"><label for="a-start">Starting price (USD)</label><input id="a-start" inputmode="decimal" required></div>
+                    <div class="form-row"><label for="a-hours">Duration (hours, 1-720)</label><input id="a-hours" type="number" min="1" max="720" value="24" required></div>
+                    <button class="btn" type="submit">Create auction</button>
+                </form>
+                <h2>Security audit log (latest 100)</h2>
+                <div class="data-table-wrap"><table class="data" id="audit-table"></table></div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Legend Card Hub. BTIS2073 Information Security and Assurance project.</p>
+    </footer>
+    <script src="/js/common.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>
