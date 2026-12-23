@@ -1,0 +1,20 @@
+{
+  "name": "legend-card-hub-secure",
+  "version": "2.0.0",
+  "description": "Legend Card Hub - secure card trading & auction portal (BTIS2073 Information Security and Assurance project)",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=spec tests/security.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0"
+  }
+}
